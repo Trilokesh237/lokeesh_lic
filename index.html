@@ -30,6 +30,14 @@
     <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/png"
       href="assets/images/logo.png">
+      <!-- PWA CONFIGURATION -->
+
+<link rel="manifest" href="manifest.json">
+
+<meta name="theme-color" content="#102641">
+
+<link rel="apple-touch-icon"
+      href="assets/images/app-icon-192.png">
 </head>
 <body>
 
@@ -44,14 +52,43 @@
        
 
        
-<nav>
-    <a href="#home">Home</a>
-    <a href="#about">About Me</a>
-    <a href="#plans">Insurance Plans</a>
-    <a href="#why-me">Why Choose Me</a>
-    <a href="#faq">FAQ</a>
-    <a href="#contact">Contact</a>
-</nav>
+<div class="site-menu">
+
+    <nav id="siteNav" class="premium-nav">
+
+        <a href="#home" class="nav-btn">
+            Home
+            <span>హోమ్</span>
+        </a>
+
+        <a href="#about" class="nav-btn">
+            About
+            <span>నా గురించి</span>
+        </a>
+
+        <a href="#plans" class="nav-btn">
+            Plans
+            <span>బీమా పథకాలు</span>
+        </a>
+
+        <a href="#why-me" class="nav-btn">
+            Services
+            <span>సేవలు</span>
+        </a>
+
+        <a href="#faq" class="nav-btn">
+            Doubts
+            <span>సందేహాలు</span>
+        </a>
+
+        <a href="#contact" class="nav-btn">
+            Contact
+            <span>సంప్రదించండి</span>
+        </a>
+
+    </nav>
+
+</div>
 
         
 
@@ -65,6 +102,31 @@
     <section class="hero" id="home">
 
         <div class="hero-content">
+            <!-- LANGUAGE SWITCHER -->
+
+<div class="language-switcher">
+
+    <span class="language-label">🌐 Language / భాష</span>
+
+    <div class="language-options">
+
+        <button type="button"
+                class="language-btn active"
+                data-lang="en"
+                aria-pressed="true">
+            English
+        </button>
+
+        <button type="button"
+                class="language-btn"
+                data-lang="te"
+                aria-pressed="false">
+            తెలుగు
+        </button>
+
+    </div>
+
+</div>
             <p class="small-heading">
                 YOUR PERSONAL INSURANCE ADVISOR
             </p>                                        
@@ -79,25 +141,132 @@
                 and make informed decisions for your family's future.
             </p>
 
-            <div class="hero-buttons">
-                <a href="#video" class="primary-button">
-                    Watch Introduction
-                </a>
+          <div class="hero-buttons">
 
-                <a href="#about" class="secondary-button">
-                    Know About Me
-                </a>
-            </div>
+    <a href="#video" class="btn-primary" data-burst="stars">
+        ▶ Watch Introduction
+    </a>
+
+    <a href="#about" class="btn-secondary" data-burst="hearts">
+        Know About Me
+    </a>
+
+    <div class="hero-booking-area">
+
+        <a href="#appointment" class="hero-booking-link">
+            📅 Book Appointment
+            <span>అపాయింట్‌మెంట్ బుక్ చేయండి</span>
+        </a>
+
+    </div>
+ <!-- VOICE ASSISTANCE START -->
+
+<div class="voice-assistance" id="voiceAssistance">
+
+    <button type="button"
+            class="voice-btn"
+            id="teluguVoiceBtn">
+
+        <span>🔊</span> తెలుగులో వినండి
+
+    </button>
+
+    <span class="voice-divider"></span>
+
+    <button type="button"
+            class="voice-btn"
+            id="englishVoiceBtn">
+
+        <span>🔊</span> English
+
+    </button>
+
+    <button type="button"
+            class="voice-btn"
+            id="stopVoiceBtn"
+            hidden>
+
+        ⏹ Stop
+
+    </button>
+
+    <p id="voiceStatus" role="status"></p>
+
+</div>
+
+<!-- VOICE ASSISTANCE END -->
+</div>
         </div>
 
         <div class="hero-image">
-            <div class="hero-image">
-                <img src="assets/images/profile.jpg"
-                     alt="Siddapu Trilokesh - Insurance Advisor">
-            </div>
+            <img src="assets/images/profile.jpg"
+                 alt="Siddapu Trilokesh - Insurance Advisor">
+           
         </div>
 
     </section>
+    <!-- SMART WEBSITE SEARCH -->
+
+<section class="website-search-section" id="website-search">
+
+    <div class="website-search-container">
+
+        <h2>What Are You Looking For?</h2>
+
+        <p>మీకు కావాల్సిన సమాచారం కోసం వెతకండి</p>
+
+        <div class="website-search-box">
+
+            <span class="website-search-icon">🔍</span>
+
+            <input type="search"
+                   id="websiteSearchInput"
+                   placeholder="Search in Telugu or English..."
+                   aria-label="Search website"
+                   autocomplete="off">
+
+            <button type="button"
+                    id="websiteSearchClear"
+                    aria-label="Clear search"
+                    hidden>
+                ✕
+            </button>
+
+        </div>
+
+        <div id="websiteSearchResults"
+             class="website-search-results"
+             hidden>
+        </div>
+
+        <p id="websiteSearchStatus"
+           role="status"></p>
+
+        <div class="website-popular-searches">
+
+            <small>Popular Searches:</small>
+
+            <button type="button" data-search="Premium">
+                Premium
+            </button>
+
+            <button type="button" data-search="Pension">
+                Pension
+            </button>
+
+            <button type="button" data-search="Child Plans">
+                Child Plans
+            </button>
+
+            <button type="button" data-search="Calculator">
+                Calculator
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
 
     <!-- Introduction Video -->
     
@@ -114,11 +283,17 @@
 
     <div class="video-container">
 
-        <video controls preload="metadata" poster="assets/images/background.jpg">
-            <source src="assets/videos/introduction.mp4"
-                    type="video/mp4">
-            Your browser does not support video playback.
-        </video>
+        <video controls
+       preload="none"
+       playsinline
+       poster="assets/images/background.jpg">
+
+    <source src="assets/videos/introduction.mp4"
+            type="video/mp4">
+
+    Your browser does not support video playback.
+
+</video>
 
     </div>
 
@@ -136,7 +311,10 @@
 <section class="about-section" id="about">
 
     <div class="about-image">
-        <img src="assets/images/profile.jpg" alt="Siddapu Trilokesh">
+       <img src="assets/images/profile.jpg"
+     alt="Siddapu Trilokesh"
+     loading="lazy"
+     decoding="async">
         <div class="about-image-label">
             <h3>Siddapu Trilokesh</h3>
             <p>Insurance Advisor</p>
@@ -197,7 +375,9 @@
             <h3>Term Insurance</h3>
             <p>Financial protection for your family
                during the policy term.</p>
-            <a href="#contact">Know More</a>
+           <a href="policies/term-insurance.html">
+    ▶ Watch video
+</a>
         </div>
 
         <div class="plan-card">
@@ -205,7 +385,9 @@
             <h3>Endowment Plans</h3>
             <p>Life insurance protection combined
                with long-term savings.</p>
-            <a href="#contact">Know More</a>
+           <a href="policies/endowment.html">
+    ▶ Watch Video
+</a>
         </div>
 
         <div class="plan-card">
@@ -213,7 +395,9 @@
             <h3>Child Plans</h3>
             <p>Plan for your child's education
                and future financial needs.</p>
-            <a href="#contact">Know More</a>
+            <a href="policies/child-plans.html">
+    ▶ Watch Video
+</a>
         </div>
 
         <div class="plan-card">
@@ -221,7 +405,9 @@
             <h3>Money Back Plans</h3>
             <p>Periodic payouts according to
                the policy terms.</p>
-            <a href="#contact">Know More</a>
+          <a href="policies/money-back.html">
+    ▶ Watch Video
+</a>
         </div>
 
         <div class="plan-card">
@@ -229,7 +415,9 @@
             <h3>Pension Plans</h3>
             <p>Prepare financially for your
                retirement years.</p>
-            <a href="#contact">Know More</a>
+            <a href="policies/pension.html">
+    ▶ Watch Video
+</a>
         </div>
 
         <div class="plan-card">
@@ -237,7 +425,9 @@
             <h3>Whole Life Plans</h3>
             <p>Long-term life insurance protection
                as defined by the policy.</p>
-            <a href="#contact">Know More</a>
+            <a href="policies/whole-life.html">
+    ▶ Watch Video
+</a>
         </div>
 
     </div>
@@ -248,7 +438,890 @@
     </p>
 
 </section>
+<!-- INSURANCE COMPARISON SECTION -->
 
+<section class="comparison-section" id="comparison">
+
+    <p class="small-heading">COMPARE & UNDERSTAND</p>
+
+    <h2>Which Insurance Plan Meets Your Needs?</h2>
+
+    <p class="comparison-subtitle">
+        మీ అవసరాలకు ఏ బీమా పథకం సరిపోతుందో తెలుసుకోండి.
+    </p>
+
+    <div class="comparison-grid">
+
+        <div class="comparison-card">
+            <div class="comparison-icon">🛡️</div>
+            <h3>Family Protection</h3>
+            <p>కుటుంబ ఆర్థిక రక్షణ</p>
+            <h4>Term Insurance</h4>
+            <a href="policies/term-insurance.html">
+                ▶ Watch Video
+            </a>
+        </div>
+
+        <div class="comparison-card">
+            <div class="comparison-icon">💰</div>
+            <h3>Protection & Savings</h3>
+            <p>బీమా రక్షణ మరియు పొదుపు</p>
+            <h4>Endowment Plans</h4>
+            <a href="policies/endowment.html">
+                ▶ Watch Video
+            </a>
+        </div>
+
+        <div class="comparison-card">
+            <div class="comparison-icon">🎓</div>
+            <h3>Children's Future</h3>
+            <p>పిల్లల చదువు మరియు భవిష్యత్తు</p>
+            <h4>Child Plans</h4>
+            <a href="policies/child-plans.html">
+                ▶ Watch Video
+            </a>
+        </div>
+
+        <div class="comparison-card">
+            <div class="comparison-icon">💵</div>
+            <h3>Periodic Payments</h3>
+            <p>నిర్ణీత సమయాల్లో నగదు ప్రయోజనాలు</p>
+            <h4>Money Back Plans</h4>
+            <a href="policies/money-back.html">
+                ▶ Watch Video
+            </a>
+        </div>
+
+        <div class="comparison-card">
+            <div class="comparison-icon">👴</div>
+            <h3>Retirement Income</h3>
+            <p>వృద్ధాప్యంలో ఆదాయం</p>
+            <h4>Pension Plans</h4>
+            <a href="policies/pension.html">
+                ▶ Watch Video
+            </a>
+        </div>
+
+        <div class="comparison-card">
+            <div class="comparison-icon">❤️</div>
+            <h3>Long-Term Protection</h3>
+            <p>దీర్ఘకాలిక బీమా రక్షణ</p>
+            <h4>Whole Life Insurance</h4>
+            <a href="policies/whole-life.html">
+                ▶ Watch Video
+            </a>
+        </div>
+
+    </div>
+
+    <p class="comparison-note">
+        These are general insurance categories.
+        Suitability and benefits depend on individual
+        financial needs and specific policy conditions.
+    </p>
+
+</section>
+<!-- INTERACTIVE INSURANCE NEEDS FINDER -->
+
+<section class="finder-section" id="finder">
+
+    <p class="small-heading">
+        FIND YOUR INSURANCE OPTIONS
+    </p>
+
+    <h2>Explore Insurance Based on Your Needs</h2>
+
+    <p class="finder-subtitle">
+        మీ అవసరాలకు సంబంధించిన బీమా పథకాల గురించి తెలుసుకోండి.
+    </p>
+
+    <h3 class="finder-question">
+        మీ ఆర్థిక లక్ష్యం ఏమిటి?
+    </h3>
+
+    <div class="finder-grid">
+
+        <button type="button" class="finder-btn"
+                data-goal="term" aria-pressed="false">
+            <span>🛡️</span>
+            Family Protection
+            <small>నా కుటుంబానికి ఆర్థిక రక్షణ</small>
+        </button>
+
+        <button type="button" class="finder-btn"
+                data-goal="endowment" aria-pressed="false">
+            <span>💰</span>
+            Protection & Savings
+            <small>బీమా రక్షణతో పాటు పొదుపు</small>
+        </button>
+
+        <button type="button" class="finder-btn"
+                data-goal="child" aria-pressed="false">
+            <span>🎓</span>
+            Children's Future
+            <small>నా పిల్లల భవిష్యత్తు</small>
+        </button>
+
+        <button type="button" class="finder-btn"
+                data-goal="moneyback" aria-pressed="false">
+            <span>💵</span>
+            Periodic Payments
+            <small>మధ్య మధ్యలో డబ్బు పొందాలి</small>
+        </button>
+
+        <button type="button" class="finder-btn"
+                data-goal="pension" aria-pressed="false">
+            <span>👴</span>
+            Retirement Income
+            <small>వృద్ధాప్యంలో ఆదాయం కావాలి</small>
+        </button>
+
+        <button type="button" class="finder-btn"
+                data-goal="wholelife" aria-pressed="false">
+            <span>❤️</span>
+            Long-Term Protection
+            <small>దీర్ఘకాలిక బీమా రక్షణ</small>
+        </button>
+
+    </div>
+
+    <!-- RESULT BOX -->
+
+    <div class="finder-result" id="finderResult"
+         aria-live="polite" hidden>
+
+        <p>INSURANCE CATEGORY TO EXPLORE</p>
+
+        <h2 id="finderTitle"></h2>
+
+        <p id="finderDescription"></p>
+
+        <div class="finder-actions">
+
+            <a id="finderVideo" href="#plans">
+                ▶ Watch Video
+            </a>
+
+            <a href="#contact" class="finder-contact">
+                Contact Me
+            </a>
+
+        </div>
+
+    </div>
+
+    <p class="finder-note">
+        This tool provides general educational guidance,
+        not a personalized policy recommendation.
+        Suitability depends on individual financial needs
+        and policy conditions.
+    </p>
+
+</section>
+<!-- FINANCIAL PROTECTION CALCULATOR -->
+
+<section class="protection-section" id="calculator">
+
+    <p class="small-heading">
+        PLAN YOUR FAMILY'S FUTURE
+    </p>
+
+    <h2>Financial Protection Calculator</h2>
+
+    <p class="protection-subtitle">
+        మీ కుటుంబానికి ఎంత ఆర్థిక రక్షణ అవసరమో
+        అంచనా వేసుకోండి.
+    </p>
+
+    <form id="protectionForm" class="protection-form">
+
+        <div class="protection-grid">
+
+            <div class="protection-field">
+
+                <label for="monthlyExpenses">
+                    Monthly Family Expenses (₹)
+                    <small>నెలవారీ కుటుంబ ఖర్చులు</small>
+                </label>
+
+                <input type="number"
+                       id="monthlyExpenses"
+                       placeholder="Example: 25000"
+                       min="0"
+                       max="100000000"
+                       required>
+
+            </div>
+
+            <div class="protection-field">
+
+                <label for="protectionYears">
+                    Financial Support Period
+                    <small>ఎన్ని సంవత్సరాలు రక్షణ అవసరం?</small>
+                </label>
+
+                <select id="protectionYears" required>
+
+                    <option value="">Select Years</option>
+                    <option value="5">5 Years</option>
+                    <option value="10">10 Years</option>
+                    <option value="15">15 Years</option>
+                    <option value="20">20 Years</option>
+                    <option value="25">25 Years</option>
+                    <option value="30">30 Years</option>
+
+                </select>
+
+            </div>
+
+            <div class="protection-field">
+
+                <label for="outstandingLoans">
+                    Outstanding Loans (₹)
+                    <small>ఇంకా చెల్లించాల్సిన అప్పులు</small>
+                </label>
+
+                <input type="number"
+                       id="outstandingLoans"
+                       placeholder="Example: 500000"
+                       min="0"
+                       max="1000000000">
+
+            </div>
+
+            <div class="protection-field">
+
+                <label for="futureExpenses">
+                    Future Financial Goals (₹)
+                    <small>పిల్లల చదువు మరియు భవిష్యత్తు ఖర్చులు</small>
+                </label>
+
+                <input type="number"
+                       id="futureExpenses"
+                       placeholder="Example: 1000000"
+                       min="0"
+                       max="1000000000">
+
+            </div>
+
+            <div class="protection-field">
+
+                <label for="existingSavings">
+                    Available Savings (₹)
+                    <small>కుటుంబానికి అందుబాటులో ఉన్న పొదుపు</small>
+                </label>
+
+                <input type="number"
+                       id="existingSavings"
+                       placeholder="Example: 300000"
+                       min="0"
+                       max="1000000000">
+
+            </div>
+
+            <div class="protection-field">
+
+                <label for="existingCoverage">
+                    Existing Life Insurance (₹)
+                    <small>ప్రస్తుతం ఉన్న జీవిత బీమా మొత్తం</small>
+                </label>
+
+                <input type="number"
+                       id="existingCoverage"
+                       placeholder="Example: 200000"
+                       min="0"
+                       max="1000000000">
+
+            </div>
+
+        </div>
+
+        <p class="protection-privacy">
+            🔒 Your financial details are calculated
+            within your browser and are not submitted
+            or stored by this calculator.
+        </p>
+
+        <div class="protection-actions">
+
+            <button type="submit"
+                    class="protection-calculate">
+
+                🧮 Calculate Protection
+
+            </button>
+
+            <button type="reset"
+                    class="protection-reset">
+
+                ↻ Reset
+
+            </button>
+
+        </div>
+
+    </form>
+
+    <!-- CALCULATOR RESULT -->
+
+    <div class="protection-result"
+         id="protectionResult"
+         aria-live="polite"
+         hidden>
+
+        <div class="protection-result-icon">🛡️</div>
+
+        <h3>Estimated Additional Financial Protection</h3>
+
+        <p>మీ కుటుంబానికి అదనంగా అవసరమయ్యే ఆర్థిక రక్షణ అంచనా</p>
+
+        <div id="protectionAmount">₹0</div>
+
+        <div class="protection-breakdown">
+
+            <div>
+                <span>Family Expenses</span>
+                <strong id="resultExpenses">₹0</strong>
+            </div>
+
+            <div>
+                <span>Outstanding Loans</span>
+                <strong id="resultLoans">₹0</strong>
+            </div>
+
+            <div>
+                <span>Future Financial Goals</span>
+                <strong id="resultFuture">₹0</strong>
+            </div>
+
+            <div>
+                <span>Available Savings</span>
+                <strong id="resultSavings">₹0</strong>
+            </div>
+
+            <div>
+                <span>Existing Life Insurance</span>
+                <strong id="resultCoverage">₹0</strong>
+            </div>
+
+        </div>
+
+        <h3>Need Personal Guidance?</h3>
+
+        <p>
+            మీ కుటుంబ ఆర్థిక ప్రణాళిక గురించి
+            మరింత సమాచారం కోసం నన్ను సంప్రదించండి.
+        </p>
+
+        <div class="protection-contact">
+
+            <a href="tel:+918555989558"
+               class="protection-call">
+
+                📞 Call Me
+
+            </a>
+
+            <a href="https://wa.me/918555989558?text=Hello%2C%20I%20need%20guidance%20on%20financial%20protection%20planning."
+               class="protection-whatsapp"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                💬 WhatsApp Me
+
+            </a>
+
+            <a href="#appointment"
+               class="protection-booking">
+
+                📅 Book Appointment
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <p class="protection-disclaimer">
+
+        This calculator provides a simplified educational
+        estimate. It does not account for inflation,
+        investment returns, taxes or all individual
+        financial circumstances. It is not an official
+        LIC calculator or a personalized policy recommendation.
+
+    </p>
+
+</section>
+
+<!-- OFFICIAL POLICY DOCUMENTS SECTION -->
+
+<section class="documents-section" id="documents">
+
+    <p class="small-heading">
+        VERIFIED INFORMATION
+    </p>
+
+    <h2>Official LIC Policy Documents</h2>
+
+    <p class="documents-subtitle">
+        అధికారిక బీమా పత్రాలు మరియు పాలసీ వివరాలు
+        తెలుసుకోండి.
+    </p>
+
+    <div class="documents-grid">
+
+        <div class="document-card">
+            <div class="document-icon">🛡️</div>
+
+            <h3>Term Insurance</h3>
+            <p>టర్మ్ ఇన్సూరెన్స్ వివరాలు</p>
+
+            <a href="https://licindia.in/term-assurance-plans"
+               target="_blank" rel="noopener noreferrer">
+                📄 View Official Plans ↗
+            </a>
+        </div>
+
+        <div class="document-card">
+            <div class="document-icon">💰</div>
+
+            <h3>Endowment Plans</h3>
+            <p>ఎండోమెంట్ పాలసీ వివరాలు</p>
+
+            <a href="https://www.licindia.in/web/guest/endowment-plans"
+               target="_blank" rel="noopener noreferrer">
+                📄 View Official Plans ↗
+            </a>
+        </div>
+
+        <div class="document-card">
+            <div class="document-icon">🎓</div>
+
+            <h3>Child Plans</h3>
+            <p>పిల్లల బీమా పథకాల వివరాలు</p>
+
+            <a href="https://licindia.in/web/guest/buy-online"
+               target="_blank" rel="noopener noreferrer">
+                📄 Explore Child Plans ↗
+            </a>
+        </div>
+
+        <div class="document-card">
+            <div class="document-icon">💵</div>
+
+            <h3>Money Back Plans</h3>
+            <p>మనీ బ్యాక్ పాలసీ వివరాలు</p>
+
+            <a href="https://licindia.in/money-back-plans"
+               target="_blank" rel="noopener noreferrer">
+                📄 View Official Plans ↗
+            </a>
+        </div>
+
+        <div class="document-card">
+            <div class="document-icon">👴</div>
+
+            <h3>Pension Plans</h3>
+            <p>పెన్షన్ పథకాల వివరాలు</p>
+
+            <a href="https://licindia.in/en/web/guest/pension-plan"
+               target="_blank" rel="noopener noreferrer">
+                📄 View Official Plans ↗
+            </a>
+        </div>
+
+        <div class="document-card">
+            <div class="document-icon">❤️</div>
+
+            <h3>Whole Life Plans</h3>
+            <p>జీవితకాల బీమా వివరాలు</p>
+
+            <a href="https://www.licindia.in/en/web/guest/whole-life-plans"
+               target="_blank" rel="noopener noreferrer">
+                📄 View Official Plans ↗
+            </a>
+        </div>
+
+    </div>
+
+    <div class="documents-notice">
+
+        <h3>🔒 Official Information</h3>
+
+        <p>
+            These links redirect you to the official
+            LIC of India website. Please refer to
+            the latest product documents before
+            purchasing any insurance policy.
+        </p>
+
+        <p>
+            పాలసీ తీసుకునే ముందు అధికారిక పాలసీ
+            నిబంధనలు మరియు ప్రయోజనాలను పరిశీలించండి.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- CUSTOMER SELF SERVICE SECTION -->
+
+<section class="selfservice-section" id="self-service">
+
+    <p class="small-heading">
+        SERVICES AT YOUR FINGERTIPS
+    </p>
+
+    <h2>LIC Customer Self-Service</h2>
+
+    <p class="selfservice-subtitle">
+        మీ పాలసీకి సంబంధించిన సేవలను సులభంగా పొందండి.
+    </p>
+
+    <div class="selfservice-grid">
+
+        <!-- PREMIUM PAYMENT -->
+
+        <div class="selfservice-card">
+
+            <div class="selfservice-icon">💳</div>
+
+            <h3>Pay Premium</h3>
+
+            <p>ప్రీమియం చెల్లించండి</p>
+
+            <a href="https://licindia.in/premium-payment"
+               target="_blank"
+               rel="noopener noreferrer">
+                Payment Options ↗
+            </a>
+
+        </div>
+
+        <!-- POLICY STATUS -->
+
+        <div class="selfservice-card">
+
+            <div class="selfservice-icon">📋</div>
+
+            <h3>Policy Status</h3>
+
+            <p>మీ పాలసీ స్థితి తెలుసుకోండి</p>
+
+            <a href="https://licindia.in/policy-status"
+               target="_blank"
+               rel="noopener noreferrer">
+                Check Status Guide ↗
+            </a>
+
+        </div>
+
+        <!-- PREMIUM RECEIPT -->
+
+        <div class="selfservice-card">
+
+            <div class="selfservice-icon">🧾</div>
+
+            <h3>Premium Receipt</h3>
+
+            <p>ప్రీమియం రసీదు పొందండి</p>
+
+            <a href="https://licindia.in/web/guest/lic-portal"
+               target="_blank"
+               rel="noopener noreferrer">
+                Receipt Help ↗
+            </a>
+
+        </div>
+
+        <!-- CLAIM INFORMATION -->
+
+        <div class="selfservice-card">
+
+            <div class="selfservice-icon">🛡️</div>
+
+            <h3>Claim Information</h3>
+
+            <p>క్లెయిమ్ ప్రక్రియ గురించి తెలుసుకోండి</p>
+
+            <a href="https://web.licindia.in/en/web/guest/claims-settlement-requirements"
+               target="_blank"
+               rel="noopener noreferrer">
+                Claim Details ↗
+            </a>
+
+        </div>
+
+        <!-- DOWNLOAD FORMS -->
+
+        <div class="selfservice-card">
+
+            <div class="selfservice-icon">📥</div>
+
+            <h3>Download Forms</h3>
+
+            <p>అవసరమైన ఫారాలను పొందండి</p>
+
+            <a href="https://www.licindia.in/en/web/guest/download-forms"
+               target="_blank"
+               rel="noopener noreferrer">
+                View Forms ↗
+            </a>
+
+        </div>
+
+        <!-- CUSTOMER SUPPORT -->
+
+        <div class="selfservice-card">
+
+            <div class="selfservice-icon">🎧</div>
+
+            <h3>Customer Support</h3>
+
+            <p>అధికారిక LIC సహాయం పొందండి</p>
+
+            <a href="https://www.licindia.in/Phone-Help-Line"
+               target="_blank"
+               rel="noopener noreferrer">
+                LIC Support ↗
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- SECURITY NOTICE -->
+
+    <div class="selfservice-security">
+
+        <h3>🔒 Your Security Matters</h3>
+
+        <p>
+            Always make premium payments through
+            authorized LIC payment channels.
+        </p>
+
+        <p>
+            మీ OTP, Password, UPI PIN మరియు బ్యాంక్
+            వివరాలను ఇతరులతో పంచుకోవద్దు.
+        </p>
+
+        <p>
+            This personal website does not collect
+            insurance premium payments or LIC login details.
+        </p>
+
+    </div>
+
+    <!-- PERSONAL ASSISTANCE -->
+
+    <div class="selfservice-help">
+
+        <h3>Need Personal Assistance?</h3>
+
+        <p>
+            ఈ సేవలను ఉపయోగించడంలో సహాయం కావాలంటే
+            నన్ను సంప్రదించండి.
+        </p>
+
+        <div class="selfservice-actions">
+
+            <a href="tel:+918555989558"
+               class="service-call">
+
+                📞 Call Me
+
+            </a>
+
+            <a href="https://wa.me/918555989558?text=Hello%2C%20I%20need%20assistance%20with%20my%20LIC%20policy."
+               class="service-whatsapp"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                💬 WhatsApp Me
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- INSURANCE GLOSSARY SECTION -->
+
+<section class="glossary-section" id="glossary">
+
+    <p class="small-heading">
+        LEARN INSURANCE EASILY
+    </p>
+
+    <h2>Insurance Glossary</h2>
+
+    <p class="glossary-subtitle">
+        బీమాకు సంబంధించిన పదాల అర్థాలను
+        సులభంగా తెలుసుకోండి.
+    </p>
+
+    <!-- SEARCH BOX -->
+
+    <div class="glossary-search">
+
+        <label for="glossarySearch">
+            Search Insurance Terms
+        </label>
+
+        <input type="search"
+               id="glossarySearch"
+               placeholder="🔍 Search in Telugu or English">
+
+    </div>
+
+    <!-- GLOSSARY CARDS -->
+
+    <div class="glossary-grid" id="glossaryGrid">
+
+        <div class="glossary-card">
+            <h3>💰 Premium</h3>
+            <h4>ప్రీమియం</h4>
+            <p>Amount paid for insurance coverage.</p>
+            <p>బీమా కోసం చెల్లించే మొత్తం.</p>
+        </div>
+
+        <div class="glossary-card">
+            <h3>👤 Nominee</h3>
+            <h4>నామినీ</h4>
+            <p>Person nominated to receive applicable
+               death claim benefits.</p>
+            <p>మరణ బీమా ప్రయోజనం పొందేందుకు
+               నామినేట్ చేసిన వ్యక్తి.</p>
+        </div>
+
+        <div class="glossary-card">
+            <h3>🛡️ Sum Assured</h3>
+            <h4>బీమా మొత్తం</h4>
+            <p>Specified insurance amount under the policy.</p>
+            <p>పాలసీలో నిర్ణయించిన బీమా మొత్తం.</p>
+        </div>
+
+        <div class="glossary-card">
+            <h3>📅 Maturity</h3>
+            <h4>మెచ్యూరిటీ</h4>
+            <p>Completion of the specified policy term.</p>
+            <p>పాలసీ కాలపరిమితి ముగియడం.
+               వర్తించే పాలసీలలో మెచ్యూరిటీ
+               ప్రయోజనం లభించవచ్చు.</p>
+        </div>
+
+        <div class="glossary-card">
+            <h3>🎁 Bonus</h3>
+            <h4>బోనస్</h4>
+            <p>Additional benefits declared under
+               eligible participating policies.</p>
+            <p>అర్హత ఉన్న పాలసీలలో ప్రకటించే
+               అదనపు ప్రయోజనం.</p>
+        </div>
+
+        <div class="glossary-card">
+            <h3>⏳ Grace Period</h3>
+            <h4>అదనపు గడువు</h4>
+            <p>Extra time allowed to pay a due premium
+               according to policy conditions.</p>
+            <p>ప్రీమియం చెల్లించడానికి ఇచ్చే
+               అదనపు గడువు.</p>
+        </div>
+
+        <div class="glossary-card">
+            <h3>💵 Surrender Value</h3>
+            <h4>సరెండర్ విలువ</h4>
+            <p>Amount payable, if eligible, when a
+               policy is surrendered before maturity.</p>
+            <p>పాలసీని మధ్యలో ముగిస్తే నిబంధనల
+               ప్రకారం లభించే మొత్తం.</p>
+        </div>
+
+        <div class="glossary-card">
+            <h3>📋 Claim</h3>
+            <h4>క్లెయిమ్</h4>
+            <p>Request for an insurance benefit
+               under the policy.</p>
+            <p>బీమా ప్రయోజనం పొందడానికి చేసే
+               అభ్యర్థన.</p>
+        </div>
+
+        <div class="glossary-card">
+            <h3>📆 Policy Term</h3>
+            <h4>పాలసీ కాలపరిమితి</h4>
+            <p>The specified duration of the policy.</p>
+            <p>పాలసీకి నిర్ణయించిన కాలపరిమితి.</p>
+        </div>
+
+        <div class="glossary-card">
+            <h3>➕ Rider</h3>
+            <h4>అదనపు బీమా రక్షణ</h4>
+            <p>Optional additional coverage attached
+               to an eligible base policy.</p>
+            <p>ప్రధాన పాలసీకి జోడించగల
+               అదనపు బీమా రక్షణ.</p>
+        </div>
+
+        <div class="glossary-card">
+            <h3>⚠️ Lapsed Policy</h3>
+            <h4>ల్యాప్స్ అయిన పాలసీ</h4>
+            <p>A policy whose coverage has lapsed
+               according to its conditions.</p>
+            <p>ప్రీమియం చెల్లించకపోవడం వల్ల
+               నిబంధనల ప్రకారం బీమా రక్షణ
+               నిలిచిపోయిన పాలసీ.</p>
+        </div>
+
+        <div class="glossary-card">
+            <h3>🔄 Revival</h3>
+            <h4>పాలసీ పునరుద్ధరణ</h4>
+            <p>Restoring an eligible lapsed policy
+               subject to insurer requirements.</p>
+            <p>నిబంధనలకు అనుగుణంగా నిలిచిపోయిన
+               పాలసీని తిరిగి కొనసాగించడం.</p>
+        </div>
+
+    </div>
+
+    <!-- NO SEARCH RESULTS -->
+
+    <div class="glossary-empty"
+         id="glossaryEmpty"
+         role="status"
+         hidden>
+
+        <h3>No Results Found</h3>
+
+        <p>మీరు వెతికిన పదం కనుగొనబడలేదు.</p>
+
+        <a href="#contact">Contact Me</a>
+
+    </div>
+
+    <!-- OFFICIAL REFERENCE -->
+
+    <div class="glossary-reference">
+
+        <p>
+            These are simplified educational definitions.
+            Actual meanings and benefits depend on
+            applicable policy documents.
+        </p>
+
+        <a href="https://www.licindia.in/en/web/guest/glossary"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            View Official LIC Glossary ↗
+
+        </a>
+
+    </div>
+
+</section>
 
 <!-- WHY CHOOSE ME SECTION -->
 
@@ -409,7 +1482,139 @@
 
 </section>
 
-  
+<!-- APPOINTMENT BOOKING SECTION -->
+
+<section class="appointment-section" id="appointment">
+
+    <p class="small-heading">
+        LET'S PLAN TOGETHER
+    </p>
+
+    <h2>Schedule a Consultation</h2>
+
+    <p class="appointment-subtitle">
+        మీకు అనుకూలమైన తేదీ, సమయాన్ని ఎంచుకుని
+        నాతో మాట్లాడేందుకు అపాయింట్‌మెంట్ కోరండి.
+    </p>
+
+    <form class="appointment-form" id="appointmentForm">
+
+        <div class="appointment-grid">
+
+            <div class="appointment-field">
+                <label for="appointmentName">
+                    Full Name / మీ పేరు
+                </label>
+
+                <input type="text"
+                       id="appointmentName"
+                       placeholder="Enter your name"
+                       required>
+            </div>
+
+            <div class="appointment-field">
+                <label for="appointmentPhone">
+                    Mobile Number / ఫోన్ నంబర్
+                </label>
+
+                <input type="tel"
+                       id="appointmentPhone"
+                       placeholder="Enter mobile number"
+                       pattern="[0-9]{10}"
+                       inputmode="numeric"
+                       maxlength="10"
+                       required>
+            </div>
+
+            <div class="appointment-field">
+                <label for="appointmentDate">
+                    Preferred Date / తేదీ
+                </label>
+
+                <input type="date"
+                       id="appointmentDate"
+                       required>
+            </div>
+
+            <div class="appointment-field">
+                <label for="appointmentTime">
+                    Preferred Time / సమయం
+                </label>
+
+                <input type="time"
+                       id="appointmentTime"
+                       required>
+            </div>
+
+            <div class="appointment-field">
+
+                <label for="consultationType">
+                    Consultation Type
+                </label>
+
+                <select id="consultationType" required>
+
+                    <option value="">Select Type</option>
+                    <option>Phone Call</option>
+                    <option>WhatsApp Video Call</option>
+                    <option>Personal Meeting</option>
+
+                </select>
+
+            </div>
+
+            <div class="appointment-field">
+
+                <label for="appointmentPlan">
+                    Insurance Category
+                </label>
+
+                <select id="appointmentPlan" required>
+
+                    <option value="">Select Category</option>
+                    <option>Term Insurance</option>
+                    <option>Endowment Plans</option>
+                    <option>Child Plans</option>
+                    <option>Money Back Plans</option>
+                    <option>Pension Plans</option>
+                    <option>Whole Life Insurance</option>
+                    <option>Existing Policy Assistance</option>
+                    <option>General Consultation</option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <div class="appointment-field">
+
+            <label for="appointmentMessage">
+                Additional Message / మీ సందేశం
+            </label>
+
+            <textarea id="appointmentMessage"
+                      rows="4"
+                      placeholder="Enter your doubts or requirements"></textarea>
+
+        </div>
+
+        <p class="appointment-note">
+            Your details will be included in a WhatsApp message.
+            Please do not enter sensitive personal or financial information.
+            Your appointment is subject to confirmation.
+        </p>
+
+        <button type="submit" class="appointment-submit">
+
+            📅 Request Appointment via WhatsApp
+
+        </button>
+
+    </form>
+
+</section>  
+
 <!-- CONTACT SECTION -->
 
 <section class="contact-section" id="contact">
@@ -432,9 +1637,13 @@
                 <span>📞</span>
                 <div>
                     <h4>Phone Number</h4>
-                    <a href="tel:+918555989558">
-                        +91 8555989558
-                    </a>
+                  <a href="tel:+918555989558" class="contact-btn call-btn">
+
+    📞 +91 8555989558
+
+    <span>Click to Call | కాల్ చేయండి</span>
+
+</a>
                 </div>
             </div>
 
@@ -442,10 +1651,16 @@
                 <span>💬</span>
                 <div>
                     <h4>WhatsApp</h4>
-                    <a href="https://wa.me/918555989558"
-                       target="_blank" rel="noopener">
-                        Chat With Me
-                    </a>
+                  <a href="https://wa.me/918555989558"
+   class="contact-btn whatsapp-btn"
+   target="_blank"
+   rel="noopener noreferrer">
+
+    💬 Chat With Me
+
+    <span>వాట్సాప్‌లో మాట్లాడండి</span>
+
+</a>
                 </div>
             </div>
 
@@ -453,9 +1668,14 @@
                 <span>✉️</span>
                 <div>
                     <h4>Email Address</h4>
-                    <a href="mailto:lokeesh2710@gmail.com">
-                        lokeesh2710@gmail.com
-                    </a>
+                    <a href="mailto:lokeesh2710@gmail.com"
+   class="contact-btn email-btn">
+
+    ✉️ Send an Email
+
+    <span>ఈమెయిల్ పంపండి</span>
+
+</a>
                 </div>
             </div>
 
@@ -467,17 +1687,48 @@
                 </div>
             </div>
 
-            <div class="contact-item">
-                <span>🗣️</span>
-                <div>
-                    <h4>Languages</h4>
-                    <p>Telugu & English</p>
-                </div>
-            </div>
+           <div class="contact-item">
+    <span>🗣️</span>
+    <div>
+        <h4>Languages</h4>
+        <p>Telugu & English</p>
+    </div>
+</div>
 
-        </div>
+<!-- SAVE CONTACT & SHARE WEBSITE START -->
 
-        <form class="enquiry-form" id="enquiryForm">
+<div class="mini-contact-actions">
+
+    <a href="contact.vcf"
+       download="Siddapu-Trilokesh.vcf"
+       class="mini-contact-link">
+
+        <span>＋</span>
+        Save Contact
+
+    </a>
+
+    <span class="mini-contact-divider"
+          aria-hidden="true"></span>
+
+    <button type="button"
+            id="shareWebsiteBtn"
+            class="mini-contact-link">
+
+        <span>↗</span>
+        Share Website
+
+    </button>
+
+    <p id="websiteShareStatus" role="status"></p>
+
+</div>
+
+<!-- SAVE CONTACT & SHARE WEBSITE END -->
+
+</div>
+
+<form class="enquiry-form" id="enquiryForm">
 
             <h3>Request a Consultation</h3>
 
@@ -572,6 +1823,20 @@
                 మీ కుటుంబ ఆర్థిక భద్రతే నా ప్రాధాన్యత.
             </p>
 
+            <!-- INSTALL AS APP (handled in script.js) -->
+
+            <div class="pwa-install-area">
+
+                <button type="button" id="pwaInstallBtn">
+                    <span aria-hidden="true">📲</span>
+                    <strong>Install App</strong>
+                    <small>ఫోన్‌లో యాప్‌గా ఇన్‌స్టాల్ చేసుకోండి</small>
+                </button>
+
+                <p id="pwaInstallStatus" role="status"></p>
+
+            </div>
+
         </div>
 
         <!-- QUICK LINKS -->
@@ -586,7 +1851,11 @@
             <a href="#why-me">Why Choose Me</a>
             <a href="#faq">FAQ</a>
             <a href="#contact">Contact</a>
-
+            <a href="#documents">Official Policy Documents</a>
+            <a href="#self-service">Customer Self-Service</a>
+            <a href="#glossary">Insurance Glossary</a>
+            <a href="#appointment">Book Appointment</a>
+            <a href="#calculator">Financial Protection Calculator</a>
         </div>
 
         <!-- USEFUL LINKS -->
