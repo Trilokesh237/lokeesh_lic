@@ -4687,3 +4687,110 @@ html[lang="te"] textarea {
         transform: none;
     }
 }
+
+/* =========================================
+   VIDEO COMING SOON
+   (shown by video-fallback.js until the
+   video file is uploaded)
+========================================= */
+
+.video-coming-soon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    padding: 25px 20px;
+
+    background: linear-gradient(145deg, #081A2E, #193653);
+    border-radius: 10px;
+
+    color: #CBD5E1;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.video-coming-soon-icon {
+    font-size: 42px;
+    line-height: 1;
+}
+
+.video-coming-soon strong {
+    color: #F5DE9B;
+    font-size: 24px;
+}
+
+.video-coming-soon p {
+    margin: 0;
+    color: #CBD5E1;
+    line-height: 1.7;
+}
+
+.video-coming-soon-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.video-coming-soon-actions a {
+    padding: 11px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.video-coming-soon-actions .vcs-call {
+    background: #C6A45C;
+    color: #102641;
+}
+
+.video-coming-soon-actions .vcs-whatsapp {
+    background: #167B45;
+    color: #FFFFFF;
+}
+
+.video-coming-soon-actions a:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 15px rgba(198, 164, 92, 0.4);
+}
+
+.video-coming-soon-actions a:focus-visible {
+    outline: 3px solid #F5DE9B;
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+
+    .video-coming-soon {
+        aspect-ratio: auto;
+        min-height: 230px;
+        padding: 22px 12px;
+    }
+
+    .video-coming-soon strong {
+        font-size: 19px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .video-coming-soon-actions a {
+        transition: none;
+    }
+
+    .video-coming-soon-actions a:hover {
+        transform: none;
+    }
+}
+
+/* Video players hidden by video-fallback.js */
+
+video[hidden] {
+    display: none;
+}
