@@ -13,6 +13,74 @@ if (navbar) {
 
     updateNavbarHeight();
     new ResizeObserver(updateNavbarHeight).observe(navbar);
+
+    const menu = navbar.querySelector(".site-menu");
+    const menuToggle = navbar.querySelector(".mobile-menu-toggle");
+    const mobileLayout = window.matchMedia("(max-width: 768px)");
+
+    const menuIsOpen = () => menuToggle.getAttribute("aria-expanded") === "true";
+
+    const closeMenu = () => {
+        if (menu.contains(document.activeElement)) {
+            menuToggle.focus({ preventScroll: true });
+        }
+        menuToggle.setAttribute("aria-expanded", "false");
+    };
+
+    navbar.classList.add("has-mobile-menu");
+
+    menuToggle.addEventListener("click", () => {
+        menuToggle.setAttribute("aria-expanded", String(!menuIsOpen()));
+    });
+
+    document.addEventListener("click", event => {
+        if (menuIsOpen() && !menuToggle.contains(event.target) &&
+            (!menu.contains(event.target) || event.target.closest("a"))) {
+            closeMenu();
+        }
+    });
+
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && menuIsOpen()) {
+            closeMenu();
+            menuToggle.focus({ preventScroll: true });
+        }
+    });
+
+    mobileLayout.addEventListener("change", () => {
+        menuToggle.setAttribute("aria-expanded", "false");
+    });
+}
+
+const mobileMotion = window.matchMedia(
+    "(max-width: 768px) and (prefers-reduced-motion: no-preference)"
+);
+
+if ("IntersectionObserver" in window) {
+    const cards = document.querySelectorAll(
+        ".plan-card, .comparison-card, .document-card, .selfservice-card, .trust-card"
+    );
+    const revealCards = new IntersectionObserver((entries, observer) => {
+        for (const entry of entries) {
+            if (entry.isIntersecting && mobileMotion.matches) {
+                entry.target.classList.add("mobile-card-entered");
+                observer.unobserve(entry.target);
+            }
+        }
+    }, { threshold: 0.2 });
+
+    const updateCardMotion = () => {
+        revealCards.disconnect();
+        for (const card of cards) {
+            card.classList.remove("mobile-card-entered");
+            if (mobileMotion.matches) {
+                revealCards.observe(card);
+            }
+        }
+    };
+
+    updateCardMotion();
+    mobileMotion.addEventListener("change", updateCardMotion);
 }
 
 // Smooth navigation
@@ -1188,6 +1256,9 @@ if (appointmentForm) {
 
         "Connect With Me":
             "నన్ను సంప్రదించండి",
+
+        "Contact Us":
+            "సంప్రదించండి",
 
         "Your Family. Your Future. My Commitment.":
             "మీ కుటుంబం. మీ భవిష్యత్తు. నా నిబద్ధత.",
