@@ -1,6 +1,20 @@
 
 console.log("Welcome to my Insurance Advisor Website!");
 
+const navbar = document.querySelector(".navbar");
+
+if (navbar) {
+    const updateNavbarHeight = () => {
+        document.documentElement.style.setProperty(
+            "--navbar-height",
+            `${navbar.getBoundingClientRect().height}px`
+        );
+    };
+
+    updateNavbarHeight();
+    new ResizeObserver(updateNavbarHeight).observe(navbar);
+}
+
 // Smooth navigation
 document.querySelectorAll('a[href^="#"]').forEach(link => {
     link.addEventListener("click", function (event) {
